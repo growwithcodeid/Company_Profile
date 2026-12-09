@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand: #059669;
+    --brand-emerald: #10b981;
+    --brand-dark: #047857;
+    --ink: #0f172a;
+    --hairline: rgba(16, 185, 129, 0.12);
+    --canvas: #eef5f1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.012em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    background-color: #eef5f1;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Sora', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Sora', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.text-ink {
+  color: #0f172a;
+}
+
+.text-brand {
+  color: #059669;
+}
+
+.bg-brand {
+  background-color: #059669;
+}
+
+.bg-brand:hover {
+  background-color: #047857;
+}
+
+.bg-canvas {
+  background-color: #eef5f1;
+}
+
+.border-hairline {
+  border-color: rgba(16, 185, 129, 0.12);
+}
+
+/* Modern Luxurious Soft Card with Subtle Glass Glow */
+.soft-card {
+  border: 1px solid rgba(16, 185, 129, 0.14);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  box-shadow: 
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 20px 35px -15px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.soft-card-dark {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0f172a;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle 44px Grid Pattern (Very soft & ambient, no harsh lines) */
+.grid-pattern {
+  background-image: 
+    linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Smooth Infinite Marquee Carousel */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Dot Grid Pattern */
+.dot-pattern {
+  background-image: radial-gradient(rgba(5, 150, 105, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Gentle Fade-In Up Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+/* Outer Space / Cosmic Background Animations */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 45s linear infinite;
+}
+
+.animate-orbit-medium {
+  animation: orbitSpin 18s linear infinite;
+}
+
+@keyframes meteoroidDrift {
+  0% {
+    opacity: 0;
+    transform: translate(60px, -40px) rotate(0deg) scale(0.85);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-180px, 140px) rotate(220deg) scale(1);
+  }
+}
+
+.animate-meteoroid-drift {
+  animation: meteoroidDrift 16s linear infinite;
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg) scaleX(0.4);
+  }
+  12% {
+    opacity: 0.9;
+    transform: translate(-60px, 42px) rotate(-35deg) scaleX(1);
+  }
+  30% {
+    opacity: 0;
+    transform: translate(-220px, 154px) rotate(-35deg) scaleX(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-220px, 154px) rotate(-35deg) scaleX(0.6);
+  }
+}
+
+.animate-shooting-star {
+  animation: shootingStar 9s ease-in-out infinite;
+}
+
+.starfield-pattern {
+  background-image:
+    radial-gradient(rgba(16, 185, 129, 0.25) 1px, transparent 1px),
+    radial-gradient(rgba(99, 102, 241, 0.2) 1px, transparent 1px),
+    radial-gradient(rgba(13, 148, 136, 0.18) 1.5px, transparent 1.5px);
+  background-size: 56px 56px, 84px 84px, 120px 120px;
+  background-position: 0 0, 24px 32px, 48px 14px;
+}
+
+@keyframes rocketFlight {
+  0% {
+    opacity: 0;
+    transform: translate(-40px, 60px) scale(0.92);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(110px, -110px) scale(1);
+  }
+}
+
+.animate-rocket-flight {
+  animation: rocketFlight 14s ease-in-out infinite;
+}
+
+@keyframes meteorFall {
+  0% {
+    opacity: 0;
+    transform: translate(40px, -40px) rotate(-35deg);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  45% {
+    opacity: 0;
+    transform: translate(-300px, 210px) rotate(-35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-300px, 210px) rotate(-35deg);
+  }
+}
+
+.animate-meteor-fall {
+  animation: meteorFall 7.5s linear infinite;
+}
+
+@keyframes thrusterPulse {
+  0%, 100% {
+    transform: scaleY(0.9);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+}
+
+.animate-thruster {
+  transform-origin: top center;
+  animation: thrusterPulse 0.45s ease-in-out infinite;
+}
+
+@keyframes astronautFloat {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-6deg);
+  }
+  33% {
+    transform: translate(12px, -16px) rotate(4deg);
+  }
+  66% {
+    transform: translate(-8px, -8px) rotate(-2deg);
+  }
+}
+
+.animate-astronaut {
+  animation: astronautFloat 9s ease-in-out infinite;
+}
+
+@keyframes ufoGlide {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-4deg);
+  }
+  50% {
+    transform: translate(28px, -12px) rotate(4deg);
+  }
+}
+
+.animate-ufo {
+  animation: ufoGlide 10s ease-in-out infinite;
+}
