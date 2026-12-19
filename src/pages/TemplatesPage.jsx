@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { TEMPLATES, TEMPLATE_CATEGORIES } from '../data/templatesData';
 import TemplatePreviewModal from '../components/TemplatePreviewModal';
+import WebsiteThumbnail from '../components/WebsiteThumbnail';
 
 export default function TemplatesPage({ onSelectTemplate }) {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
@@ -28,12 +29,15 @@ export default function TemplatesPage({ onSelectTemplate }) {
   const filteredTemplates = useMemo(() => {
     return TEMPLATES.filter((tpl) => {
       const matchCategory =
-        selectedCategory === 'Semua' || tpl.category === selectedCategory;
+        selectedCategory === 'Semua' ||
+        tpl.category === selectedCategory ||
+        tpl.niche === selectedCategory;
       const matchSearch =
         tpl.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         tpl.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         tpl.idealFor.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        tpl.category.toLowerCase().includes(searchQuery.toLowerCase());
+        tpl.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (tpl.niche && tpl.niche.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchCategory && matchSearch;
     });
   }, [selectedCategory, searchQuery]);
@@ -124,7 +128,7 @@ export default function TemplatesPage({ onSelectTemplate }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari template (contoh: Landing Page, Toko, Clinic, CodeStory)..."
+                placeholder="Cari template (contoh: Rental Mobil, Catering, Service AC)..."
                 className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all shadow-xs"
               />
               {searchQuery && (
@@ -226,34 +230,22 @@ export default function TemplatesPage({ onSelectTemplate }) {
                         )}
                       </div>
 
-                      {/* Simulated Screen Thumbnail Header */}
-                      <div 
-                        className="rounded-xl p-5 text-white flex flex-col justify-between h-36 relative overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]"
-                        style={{
-                          background: `linear-gradient(135deg, ${template.accentColor} 0%, #0F172A 100%)`,
-                        }}
+                      {/* Live Website Header Thumbnail */}
+                      <WebsiteThumbnail
+                        url={template.demoUrl}
+                        title={template.title}
+                        accentColor={template.accentColor}
+                        className="rounded-xl h-44 transition-transform duration-300 group-hover:scale-[1.02]"
                       >
-                        <div className="flex items-center justify-between z-10">
-                          <span className="text-[10px] font-bold tracking-wider uppercase bg-black/30 px-2 py-0.5 rounded backdrop-blur-xs">
+                        <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent flex items-center justify-between gap-2 z-10">
+                          <span className="text-[10px] font-bold tracking-wider uppercase text-white bg-black/50 px-2 py-0.5 rounded backdrop-blur-xs">
                             {template.previewBadge}
                           </span>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded shadow-xs ${template.tagColor}`}>
                             {template.tag}
                           </span>
                         </div>
-
-                        <div className="z-10">
-                          <h4 className="text-base font-extrabold text-white tracking-tight drop-shadow-xs">
-                            {template.title}
-                          </h4>
-                          <p className="text-[11px] text-white/80 line-clamp-1">
-                            {template.pages} • Speed {template.speed}
-                          </p>
-                        </div>
-
-                        {/* Subtle pattern decoration */}
-                        <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-white/10 blur-xl pointer-events-none" />
-                      </div>
+                      </WebsiteThumbnail>
 
                       {/* Hover Overlay Buttons to Open Preview / Direct Link */}
                       <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-2 p-4">

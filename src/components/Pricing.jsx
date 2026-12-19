@@ -8,16 +8,17 @@ export default function Pricing({ onSelectPlan }) {
       id: 'starter',
       name: 'Starter',
       target: 'Cocok untuk personal & UMKM baru',
-      price: '2.5jt',
+      pricePrefix: 'Mulai',
+      price: '500K',
       unit: '/proyek',
       popular: false,
       features: [
-        'Up to 5 halaman siap pakai',
+        '1 - 2 halaman sesuai template yang ada',
         'Desain responsif mobile & desktop',
-        'Gratis domain (.com / .id) & hosting 1 tahun',
+        'Kustomisasi teks, foto, logo & warna brand',
         'Integrasi tombol WhatsApp langsung',
         'Optimasi SEO dasar Google',
-        'Waktu pengerjaan cepat 1 - 2 minggu',
+        'Waktu pengerjaan cepat 1 - 3 hari kerja',
         'Garansi perbaikan bug 1 bulan',
       ],
       ctaText: 'Pilih Starter',
@@ -117,6 +118,11 @@ export default function Pricing({ onSelectPlan }) {
                   </p>
 
                   <div className="mt-6 flex items-baseline gap-1">
+                    {plan.pricePrefix && (
+                      <span className="text-xs font-semibold text-[#0F172A]/60 mr-0.5">
+                        {plan.pricePrefix}
+                      </span>
+                    )}
                     <span className="text-sm text-[#0F172A]/60">Rp</span>
                     <span className="text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
                       {plan.price}
