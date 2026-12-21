@@ -128,7 +128,7 @@ export default function TemplatesPage({ onSelectTemplate }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari template (contoh: Rental Mobil, Catering, Service AC)..."
+                placeholder="Cari template (contoh: Company Profile, Rental Mobil, Catering, Service AC)..."
                 className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all shadow-xs"
               />
               {searchQuery && (

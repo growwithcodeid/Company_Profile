@@ -7,7 +7,7 @@ import { Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 export default function Portfolio({ onOpenConsultation }) {
   const [filter, setFilter] = useState('Semua');
 
-  const categories = ['Semua', 'Landing Page / UMKM', 'Rental Mobil', 'Catering', 'AC & Service AC'];
+  const categories = ['Semua', 'Landing Page / UMKM', 'Company Profile', 'Rental Mobil', 'Catering', 'AC & Service AC'];
 
   const projects = [
     {
@@ -75,6 +75,28 @@ export default function Portfolio({ onOpenConsultation }) {
       demoUrl: 'https://aero-cool-nine.vercel.app/',
       color: '#0284C7',
       badge: 'AC & Service AC',
+    },
+    {
+      id: 'nexora-corporate',
+      title: 'Nexora Corporate Group',
+      category: 'Company Profile',
+      niche: 'Company Profile',
+      tags: ['React', 'Tailwind', 'Corporate UI'],
+      description: 'Website company profile mewah untuk grup korporasi multi-sektor yang menghadirkan solusi bisnis, rekayasa, dan teknologi.',
+      demoUrl: 'https://company-profile-nexora-lyart.vercel.app/',
+      color: '#0F172A',
+      badge: 'Company Profile',
+    },
+    {
+      id: 'teknova-corporate',
+      title: 'Teknova Digital Solutions',
+      category: 'Company Profile',
+      niche: 'Company Profile',
+      tags: ['React', 'Tailwind', 'Tech Corporate'],
+      description: 'Company profile modern untuk perusahaan teknologi dengan layanan software development, AI, cloud computing, dan cybersecurity.',
+      demoUrl: 'https://company-profile-teknova.vercel.app/',
+      color: '#0EA5E9',
+      badge: 'Company Profile',
     },
   ];
 
